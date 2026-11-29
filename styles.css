@@ -1643,7 +1643,7 @@ body.cursor-hover-link #custom-cursor-follower .cursor-badge {
   width: 100%;
   background-color: #0b0c10;
   color: #ffffff;
-  padding-top: var(--header-height);
+  padding-top: 0;
   font-family: var(--font-mono);
 }
 
@@ -2676,7 +2676,7 @@ body.cursor-hover-link #custom-cursor-follower .cursor-badge {
   }
 
   .behance-showcase-container {
-    padding-top: 66px !important;
+    padding-top: 0 !important;
   }
 
   .behance-canvas {
@@ -2800,23 +2800,29 @@ body.cursor-hover-link #custom-cursor-follower .cursor-badge {
 
   /* 3. Profile Mini Header (Compact: Avatar 34-36px, Title 13px, Subtitle 11px, Usable Actions) */
   .behance-top-bar {
-    position: relative !important;
-    top: auto !important;
-    padding: 8px 6px !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
+    padding: 10px 12px !important;
     gap: 8px !important;
     display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
     width: 100% !important;
+    background: rgba(11, 12, 16, 0.95) !important;
+    backdrop-filter: blur(16px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
     box-sizing: border-box !important;
-    margin-bottom: 6px !important;
+    margin-bottom: 8px !important;
   }
 
   .behance-creator-meta {
     display: flex !important;
     align-items: center !important;
-    gap: 10px !important;
-    width: 100% !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+    flex: 1 !important;
   }
 
   .behance-avatar-img {
@@ -2839,8 +2845,9 @@ body.cursor-hover-link #custom-cursor-follower .cursor-badge {
     line-height: 1.25 !important;
     margin: 0 !important;
     color: #ffffff !important;
-    word-break: normal !important;
-    overflow-wrap: break-word !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
 
   .behance-title-group p {
@@ -2848,20 +2855,24 @@ body.cursor-hover-link #custom-cursor-follower .cursor-badge {
     color: #a0a5b5 !important;
     line-height: 1.2 !important;
     margin: 2px 0 0 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
 
   .behance-top-actions {
     display: flex !important;
     align-items: center !important;
-    gap: 8px !important;
-    width: 100% !important;
+    gap: 6px !important;
+    width: auto !important;
+    flex-shrink: 0 !important;
   }
 
   .behance-btn-blue {
-    min-height: 36px !important;
-    height: 36px !important;
-    padding: 0 14px !important;
-    font-size: 12px !important;
+    min-height: 34px !important;
+    height: 34px !important;
+    padding: 0 10px !important;
+    font-size: 11px !important;
     font-weight: 700 !important;
     border-radius: 18px !important;
     display: inline-flex !important;
