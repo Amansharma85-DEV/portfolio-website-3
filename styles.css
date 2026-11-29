@@ -1991,6 +1991,72 @@ body.cursor-hover-link #custom-cursor-follower .cursor-badge {
   object-fit: cover;
 }
 
+/* LINE-WISE MASTER VIDEO SHOWCASE CARDS */
+.line-video-card {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto 36px auto;
+  aspect-ratio: 16 / 9;
+  background-color: #0c0d12;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.65);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.line-video-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 215, 0, 0.5);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 25px rgba(255, 170, 0, 0.15);
+}
+
+.line-video-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.line-video-card .reel-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transition: opacity 0.3s ease, background 0.3s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.line-video-card:hover .reel-play-overlay {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.line-video-card .play-circle-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0a0b10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.line-video-card:hover .play-circle-icon {
+  transform: scale(1.12);
+  background: #ffffff;
+  box-shadow: 0 10px 35px rgba(255, 170, 0, 0.4);
+}
+
 .longform-featured-card {
   position: relative;
   width: 100%;
@@ -2926,6 +2992,7 @@ body.cursor-hover-link #custom-cursor-follower .cursor-badge {
   }
 
   /* 7. Full-Width Cards & Consistent Media Rules */
+  .line-video-card,
   .reel-card-portrait,
   .longform-thumb-card,
   .longform-featured-card,
@@ -2945,11 +3012,21 @@ body.cursor-hover-link #custom-cursor-follower .cursor-badge {
     border: 1px solid rgba(255, 255, 255, 0.12) !important;
   }
 
+  .line-video-card {
+    margin-bottom: 20px !important;
+  }
+
+  .line-video-card .reel-play-overlay {
+    opacity: 0.85 !important;
+    background: rgba(0, 0, 0, 0.15) !important;
+  }
+
   .reel-card-portrait {
     min-width: 0 !important;
     aspect-ratio: 9 / 16 !important;
   }
 
+  .line-video-card,
   .longform-thumb-card,
   .longform-featured-card,
   .blender-card,
@@ -2957,6 +3034,7 @@ body.cursor-hover-link #custom-cursor-follower .cursor-badge {
     aspect-ratio: 16 / 9 !important;
   }
 
+  .line-video-card video, .line-video-card img,
   .reel-card-portrait video, .reel-card-portrait img,
   .longform-thumb-card video, .longform-thumb-card img,
   .longform-featured-card video, .longform-featured-card img,
