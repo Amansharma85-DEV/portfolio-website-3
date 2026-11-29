@@ -5,6 +5,9 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   
+  // 0. Cleanly remove any mobile menu triggers or overlays from DOM
+  document.querySelectorAll('.mobile-menu-trigger, #mobile-menu-trigger, .mobile-nav-overlay, #mobile-nav-overlay').forEach(el => el.remove());
+  
   // 1. Highlight Active Navigation Item Based on Current Page URL
   const currentPath = window.location.pathname.split('/').pop() || 'index.html';
   const navLinks = document.querySelectorAll('.nav-links a, .mobile-nav-menu a');

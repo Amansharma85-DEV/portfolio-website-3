@@ -1583,7 +1583,7 @@ body.cursor-hover-link #custom-cursor-follower .cursor-badge {
   }
 
   .mobile-menu-trigger {
-    display: flex;
+    display: none !important;
   }
 
   .page-header {
@@ -2619,7 +2619,7 @@ body.cursor-hover-link #custom-cursor-follower .cursor-badge {
   }
 
   .mobile-menu-trigger {
-    display: inline-flex !important;
+    display: none !important;
   }
 
   .behance-canvas {
@@ -2736,26 +2736,8 @@ body.cursor-hover-link #custom-cursor-follower .cursor-badge {
   }
 
   .mobile-menu-trigger {
-    display: inline-flex !important;
-    width: 80px !important;
-    min-width: 74px !important;
-    max-width: 88px !important;
-    height: 46px !important;
-    min-height: 46px !important;
-    padding: 0 !important;
-    border-radius: 23px !important;
-    background: #0057ff !important;
-    color: #ffffff !important;
-    border: none !important;
-    font-family: var(--font-mono) !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.08em !important;
-    box-shadow: 0 0 14px rgba(0, 87, 255, 0.5) !important;
-    align-items: center !important;
-    justify-content: center !important;
-    flex-shrink: 0 !important;
-    cursor: pointer !important;
+    display: none !important;
+    visibility: hidden !important;
   }
 
   /* 2B. Mobile Navigation Overlay & Drawer */
@@ -3630,10 +3612,8 @@ body.cursor-hover-link #custom-cursor-follower .cursor-badge {
   }
 
   .mobile-menu-trigger {
-    width: 82px !important;
-    min-width: 80px !important;
-    height: 44px !important;
-    font-size: 13px !important;
+    display: none !important;
+    visibility: hidden !important;
   }
 
   .behance-top-actions {
@@ -3651,8 +3631,28 @@ body.cursor-hover-link #custom-cursor-follower .cursor-badge {
   .reels-grid-4 {
     gap: 8px !important;
   }
+/* ==========================================================================
+   PERMANENT REMOVAL OF MOBILE MENU TRIGGER AND OVERLAY
+   ========================================================================== */
+.mobile-menu-trigger,
+#mobile-menu-trigger,
+.mobile-nav-overlay,
+#mobile-nav-overlay,
+.mobile-nav-header,
+.mobile-nav-menu,
+.mobile-nav-footer {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  max-width: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  position: absolute !important;
+  top: -9999px !important;
+  left: -9999px !important;
 }
-
-
-
-
