@@ -147,15 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (matchMedia('(pointer: fine)').matches) {
     animateCursor();
 
-    document.querySelectorAll('.project-card, .showreel-wrapper, .modal-video-box').forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        document.body.classList.add('cursor-hover-video');
-        if (cursorBadge) cursorBadge.textContent = 'PLAY';
-      });
-      el.addEventListener('mouseleave', () => {
-        document.body.classList.remove('cursor-hover-video');
-      });
-    });
+    // Video hover uses default cursor indicator
 
     document.querySelectorAll('a, button, .filter-btn, .campaign-card').forEach(el => {
       el.addEventListener('mouseenter', () => {
@@ -168,19 +160,36 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. Intersection Observer for Autoplay/Pause Videos
-  const videoElements = document.querySelectorAll('video:not(.modal-video)');
+  // 5. Robust Intersection Observer for Automatic Inline Video Playback
+  const videoElements = document.querySelectorAll('video');
+
+  videoElements.forEach(video => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.loop = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+    video.setAttribute('loop', '');
+    video.setAttribute('autoplay', '');
+  });
+
   const videoObserverOptions = {
     root: null,
-    rootMargin: '0px',
-    threshold: 0.2
+    rootMargin: '120px 0px 120px 0px',
+    threshold: [0, 0.1, 0.5]
   };
 
   const videoObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       const video = entry.target;
-      if (entry.isIntersecting) {
-        video.play().catch(() => {});
+      if (entry.isIntersecting && entry.intersectionRatio > 0.05) {
+        video.muted = true;
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {});
+        }
       } else {
         video.pause();
       }
@@ -189,6 +198,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   videoElements.forEach(video => {
     videoObserver.observe(video);
+  });
+
+  // User gesture kickstart (ensures playback on iOS/Android battery saver / strict autoplay policies)
+  const kickstartPlayback = () => {
+    videoElements.forEach(video => {
+      const rect = video.getBoundingClientRect();
+      const inView = rect.top < window.innerHeight + 120 && rect.bottom > -120;
+      if (inView && video.paused) {
+        video.muted = true;
+        video.play().catch(() => {});
+      }
+    });
+  };
+
+  ['touchstart', 'touchend', 'scroll', 'click', 'mousemove'].forEach(evt => {
+    window.addEventListener(evt, kickstartPlayback, { passive: true, once: true });
   });
 
   // 6. Project Filtering System (Work Page)
@@ -221,80 +246,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 7. Fullscreen Video Detail Modal Controller
-  const modal = document.getElementById('video-modal');
-  const modalVideo = document.getElementById('modal-video');
-  const modalTitle = document.getElementById('modal-title');
-  const modalCategory = document.getElementById('modal-category');
-  const modalYear = document.getElementById('modal-year');
-  const modalDesc = document.getElementById('modal-desc');
-  const modalTagsContainer = document.getElementById('modal-tags');
-  const modalCloseBtn = document.getElementById('modal-close');
+  // 7. Inline Video Click Handler — Prevent Popups Completely
+  const inlineCards = document.querySelectorAll('.line-video-card, .project-card, .related-project-card');
 
-  function openModal(cardData) {
-    if (!modal) return;
-
-    modalVideo.src = cardData.videoSrc;
-    modalTitle.textContent = cardData.title;
-    modalCategory.textContent = cardData.category;
-    modalYear.textContent = cardData.year;
-    modalDesc.textContent = cardData.description;
-
-    modalTagsContainer.innerHTML = '';
-    if (cardData.techStack) {
-      const tags = cardData.techStack.split(',');
-      tags.forEach(tag => {
-        const span = document.createElement('span');
-        span.className = 'tech-tag';
-        span.textContent = tag.trim();
-        modalTagsContainer.appendChild(span);
-      });
-    }
-
-    modal.classList.add('active');
-    modalVideo.play().catch(() => {});
-  }
-
-  function closeModal() {
-    if (!modal) return;
-    modal.classList.remove('active');
-    modalVideo.pause();
-    modalVideo.src = '';
-  }
-
-  const allModalCards = document.querySelectorAll('.project-card, .open-modal-card');
-
-  allModalCards.forEach(card => {
-    card.addEventListener('click', () => {
-      const data = {
-        videoSrc: card.getAttribute('data-video') || 'videos/showreel_main.mp4',
-        title: card.getAttribute('data-title') || 'VIDEO EDITING SHOWCASE',
-        category: card.getAttribute('data-category-label') || 'MOTION GRAPHICS',
-        year: card.getAttribute('data-year') || '2026',
-        description: card.getAttribute('data-desc') || 'High-impact commercial video edit.',
-        techStack: card.getAttribute('data-tech') || 'After Effects, Premiere Pro'
-      };
-      openModal(data);
+  inlineCards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      // Keep user on the same page, do NOT open any modal or popup
+      e.stopPropagation();
+      const video = card.querySelector('video');
+      if (!video) return;
+      if (video.paused) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
     });
   });
-
-  if (modalCloseBtn) {
-    modalCloseBtn.addEventListener('click', closeModal);
-  }
-
-  if (modal) {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        closeModal();
-      }
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('active')) {
-        closeModal();
-      }
-    });
-  }
 
   // 8. Showreel Mute/Unmute Audio Toggle
   const mainShowreel = document.getElementById('main-showreel-video');

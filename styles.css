@@ -3631,9 +3631,17 @@ body.cursor-hover-link #custom-cursor-follower .cursor-badge {
   .reels-grid-4 {
     gap: 8px !important;
   }
-/* ==========================================================================
-   PERMANENT REMOVAL OF MOBILE MENU TRIGGER AND OVERLAY
-   ========================================================================== */
+/* ELIMINATE PLAY BUTTON OVERLAYS AND MODAL POPUPS */
+.reel-play-overlay,
+.play-circle-icon,
+.crt-play-overlay,
+.modal-backdrop,
+#video-modal {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
 .mobile-menu-trigger,
 #mobile-menu-trigger,
 .mobile-nav-overlay,
